@@ -1,30 +1,11 @@
 #include <stdio.h>
 #include <string.h>
 
-// ==========================================
-// RINGKASAN PEMBAGIAN 8 MATERI (5 ANGGOTA)
-// 1. Parija  : Variabel & Tipe Data + Percabangan (if-else / switch)
-// 2. Willian : Array + File Handling (simpanData)
-// 3. Feyza   : Function (tampilkanFilm, tampilkanJadwal, hitungTotal)
-// 4. Rehan   : Struct + Pointer (cetakStruk)
-// 5. Andin   : Looping + Alur Utama (main) & Git main
-// ==========================================
-
-// ==========================================
-// MATERI: STRUCT
-// PENANGGUNG JAWAB: Rehan
-// ==========================================
-
 // [TUGAS REHAN] Mendefinisikan struct Film untuk menyimpan nama dan harga tiket
 struct Film {
     char nama[30];
     int harga;
 };
-
-// ==========================================
-// MATERI: FUNCTION
-// PENANGGUNG JAWAB: Feyza
-// ==========================================
 
 // [TUGAS FEYZA] Function menampilkan daftar film dan harga tiket
 void tampilkanFilm(struct Film film[], int jumlah) {
@@ -47,11 +28,21 @@ void tampilkanJadwal(char jadwal[][20], int jumlah) {
     }
 }
 
-// ==========================================
-// MATERI: ARRAY (DENAH KURSI 3D)
-// PENANGGUNG JAWAB: Willian
-// ==========================================
+// [TUGAS FEYZA] Function menghitung total pembayaran dan diskon 10% (>= 4 tiket)
+int hitungTotal(int jumlahTiket, int harga) {
 
+    int total = jumlahTiket * harga;
+
+    // Diskon 10% jika membeli minimal 4 tiket
+    if (jumlahTiket >= 4) {
+
+        printf("\nSelamat! Anda mendapatkan diskon 10%%.\n");
+
+        total = total - (total * 10 / 100);
+    }
+
+    return total;
+}
 // [TUGAS WILLIAN] Menampilkan denah kursi bioskop dari array 3D kursiTerpesan
 void tampilkanDenah(int kursiTerpesan[3][3][30],
                     int film, int jadwal) {
@@ -89,27 +80,6 @@ void tampilkanDenah(int kursiTerpesan[3][3][30],
 }
 
 // ==========================================
-// MATERI: FUNCTION (PERHITUNGAN & DISKON)
-// PENANGGUNG JAWAB: Feyza
-// ==========================================
-
-// [TUGAS FEYZA] Function menghitung total pembayaran dan diskon 10% (>= 4 tiket)
-int hitungTotal(int jumlahTiket, int harga) {
-
-    int total = jumlahTiket * harga;
-
-    // Diskon 10% jika membeli minimal 4 tiket
-    if (jumlahTiket >= 4) {
-
-        printf("\nSelamat! Anda mendapatkan diskon 10%%.\n");
-
-        total = total - (total * 10 / 100);
-    }
-
-    return total;
-}
-
-// ==========================================
 // MATERI: POINTER (AKSES DATA STRUCT)
 // PENANGGUNG JAWAB: Rehan
 // ==========================================
@@ -143,11 +113,6 @@ void cetakStruk(struct Film *film, char jadwal[],
     printf("       PEMESANAN BERHASIL!\n");
     printf("====================================\n");
 }
-
-// ==========================================
-// MATERI: FILE HANDLING
-// PENANGGUNG JAWAB: Willian
-// ==========================================
 
 // [TUGAS WILLIAN] Menyimpan riwayat pemesanan ke file riwayat_pemesanan.txt
 void simpanData(struct Film film, char jadwal[],
@@ -187,10 +152,7 @@ void simpanData(struct Film film, char jadwal[],
     printf("\nRiwayat pemesanan berhasil disimpan!\n");
 }
 
-// ==========================================
 // PROGRAM UTAMA
-// KOORDINATOR ALUR & LOOPING: Andin
-// ==========================================
 
 int main() {
 

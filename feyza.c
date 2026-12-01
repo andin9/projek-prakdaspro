@@ -1,3 +1,4 @@
+//Function menampilkan daftar film dan harga tiket
 void tampilkanFilm(struct Film film[], int jumlah) {
 
     printf("\n========== DAFTAR FILM ==========\n");
@@ -7,6 +8,7 @@ void tampilkanFilm(struct Film film[], int jumlah) {
                i + 1, film[i].nama, film[i].harga);
     }
 }
+//Function menampilkan daftar film dan harga tiket
 void tampilkanJadwal(char jadwal[][20], int jumlah) {
 
     printf("\n========== JADWAL TAYANG ==========\n");
@@ -15,6 +17,7 @@ void tampilkanJadwal(char jadwal[][20], int jumlah) {
         printf("%d. %s\n", i + 1, jadwal[i]);
     }
 }
+//Function menghitung total pembayaran dan diskon 10% (>= 4 tiket)
 int hitungTotal(int jumlahTiket, int harga) {
 
     int total = jumlahTiket * harga;

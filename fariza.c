@@ -39,7 +39,7 @@ if (jumlahTiket < 1 || jumlahTiket > 10) {
     continue;
 }
 
-// Percabangan cek nomor kursi dan ketersediaan
+// Percabangan cek nomor kursi dan ketersediaan kursi
 if (nomor < 1 || nomor > 30) {
 
     printf("Nomor kursi tidak tersedia!\n");

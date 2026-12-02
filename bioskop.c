@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// [TUGAS REHAN] Mendefinisikan struct Film untuk menyimpan nama dan harga tiket
+// [TUGAS REHAN] Mendefinisikann struct Film untuk menyimpan nama dan harga tiket
 struct Film {
     char nama[30];
     int harga;
@@ -84,30 +84,30 @@ void tampilkanDenah(int kursiTerpesan[3][3][30],
 // PENANGGUNG JAWAB: Rehan
 // ==========================================
 
-// [TUGAS REHAN] Menampilkan struk pemesanan menggunakan pointer struct Film
-void cetakStruk(struct Film *film, char jadwal[],
-                int jumlahTiket, int kursi[],
-                int total, int pembayaran) {
+    // [TUGAS REHAN] Menampilkan struk pemesanan menggunakan pointer struct Film
+    void cetakStruk(struct Film *film, char jadwal[],
+                    int jumlahTiket, int kursi[],
+                    int total, int pembayaran) {
 
-    printf("\n====================================\n");
-    printf("          STRUK PEMESANAN\n");
-    printf("====================================\n");
+        printf("\n====================================\n");
+        printf("          STRUK PEMESANAN\n");
+        printf("====================================\n");
 
-    // Mengakses data struct menggunakan pointer
-    printf("Film           : %s\n", film->nama);
-    printf("Jadwal         : %s\n", jadwal);
+        // Mengakses data struct menggunakan pointer
+        printf("Film           : %s\n", film->nama);
+        printf("Jadwal         : %s\n", jadwal);
 
-    printf("Jumlah Tiket   : %d\n", jumlahTiket);
+        printf("Jumlah Tiket   : %d\n", jumlahTiket);
 
-    printf("Nomor Kursi    : ");
+        printf("Nomor Kursi    : ");
 
-    for (int i = 0; i < jumlahTiket; i++) {
-        printf("%02d ", kursi[i]);
-    }
+        for (int i = 0; i < jumlahTiket; i++) {
+            printf("%02d ", kursi[i]);
+        }
 
-    printf("\nTotal Biaya    : Rp%d\n", total);
-    printf("Pembayaran     : Rp%d\n", pembayaran);
-    printf("Kembalian      : Rp%d\n", pembayaran - total);
+        printf("\nTotal Biaya    : Rp%d\n", total);
+        printf("Pembayaran     : Rp%d\n", pembayaran);
+        printf("Kembalian      : Rp%d\n", pembayaran - total);
 
     printf("====================================\n");
     printf("       PEMESANAN BERHASIL!\n");

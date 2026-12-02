@@ -1,388 +1,325 @@
 #include <stdio.h>
-#include <string.h>
 
-// [TUGAS REHAN] Mendefinisikan struct Film untuk menyimpan nama dan harga tiket
+#define MAX_FILM 3
+#define MAX_JADWAL 3
+#define MAX_KURSI 30
+#define MAX_TIKET 10
+
 struct Film {
     char nama[30];
     int harga;
 };
 
-// [TUGAS FEYZA] Function menampilkan daftar film dan harga tiket
-void tampilkanFilm(struct Film film[], int jumlah) {
+struct Film daftar_film[MAX_FILM] = {
+    {"Avatar", 50000},
+    {"Avengers", 45000},
+    {"Spiderman", 40000}
+};
 
-    printf("\n========== DAFTAR FILM ==========\n");
+char jadwal[MAX_JADWAL][20] = {
+    "12:00 WIB",
+    "15:00 WIB",
+    "19:00 WIB"
+};
 
-    for (int i = 0; i < jumlah; i++) {
-        printf("%d. %-15s Rp%d\n",
-               i + 1, film[i].nama, film[i].harga);
+int kursi_terpesan[MAX_FILM][MAX_JADWAL][MAX_KURSI];
+int kursi_pilihan[MAX_TIKET];
+
+int pilihan_film = 0;
+int pilihan_jadwal = 0;
+int jumlah_tiket = 0;
+int total_biaya = 0;
+int uang_bayar = 0;
+
+//andin = fitur 1
+void bersihkan() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
     }
 }
 
-// [TUGAS FEYZA] Function menampilkan jadwal tayang film
-void tampilkanJadwal(char jadwal[][20], int jumlah) {
+//andin = fitur 1
+void siapkan_data() {
+    int *ptr = &kursi_terpesan[0][0][0];
 
-    printf("\n========== JADWAL TAYANG ==========\n");
+    for (int i = 0; i < MAX_FILM * MAX_JADWAL * MAX_KURSI; i++) {
+        *(ptr + i) = 0;
+    }
 
-    for (int i = 0; i < jumlah; i++) {
-        printf("%d. %s\n", i + 1, jadwal[i]);
+    // contoh kursi awal yang sudah terisi
+    kursi_terpesan[0][0][1] = 1;
+    kursi_terpesan[0][0][4] = 1;
+
+    FILE *fp = fopen("riwayat_pemesanan.txt", "a");
+    if (fp != NULL) {
+        fprintf(fp, "[andin = fitur 1] Persiapan data bioskop siap.\n");
+        fclose(fp);
+    }
+
+    if (daftar_film[0].harga > 0) {
+        printf("\n====================================\n");
+        printf("     PROGRAM PEMESANAN TIKET BIOSKOP\n");
+        printf("====================================\n");
     }
 }
 
-// [TUGAS FEYZA] Function menghitung total pembayaran dan diskon 10% (>= 4 tiket)
-int hitungTotal(int jumlahTiket, int harga) {
+//feyza = fitur 2
+void tampil_denah(int idx_film, int idx_jadwal, struct Film *film_aktif) {
+    printf("\n--- Denah Kursi (%s) ---\n", film_aktif->nama);
+    printf("       [ LAYAR BIOSKOP ]\n\n");
 
-    int total = jumlahTiket * harga;
-
-    // Diskon 10% jika membeli minimal 4 tiket
-    if (jumlahTiket >= 4) {
-
-        printf("\nSelamat! Anda mendapatkan diskon 10%%.\n");
-
-        total = total - (total * 10 / 100);
-    }
-
-    return total;
-}
-// [TUGAS WILLIAN] Menampilkan denah kursi bioskop dari array 3D kursiTerpesan
-void tampilkanDenah(int kursiTerpesan[3][3][30],
-                    int film, int jadwal) {
-
-    printf("\n====================================\n");
-    printf("           DENAH BIOSKOP\n");
-    printf("====================================\n");
-    printf("          [ LAYAR BIOSKOP ]\n\n");
-
-    // Menampilkan 30 kursi dalam 5 baris
-    for (int i = 0; i < 30; i++) {
-
-        // Memeriksa apakah kursi sudah terisi
-        if (kursiTerpesan[film][jadwal][i] == 1) {
-
+    for (int i = 0; i < MAX_KURSI; i++) {
+        int *status = &kursi_terpesan[idx_film][idx_jadwal][i];
+        if (*status == 1) {
             printf("[XX] ");
-
         } else {
-
             printf("[%02d] ", i + 1);
-
         }
 
-        // Pindah baris setiap 6 kursi
         if ((i + 1) % 6 == 0) {
             printf("\n");
         }
     }
-
-    printf("\nKeterangan:\n");
-    printf("[XX] = Kursi sudah terisi\n");
-    printf("[01] = Kursi masih kosong\n");
-
-    printf("====================================\n");
+    printf("\n[XX] = Terisi | [01]-[30] = Kosong\n");
 }
 
-// ==========================================
-// MATERI: POINTER (AKSES DATA STRUCT)
-// PENANGGUNG JAWAB: Rehan
-// ==========================================
+//feyza = fitur 2
+int pilih_kursi(int idx_film, int idx_jadwal, struct Film *film_aktif) {
+    int input, nomor, kembar, sah;
 
-    // [TUGAS REHAN] Menampilkan struk pemesanan menggunakan pointer struct Film
-    void cetakStruk(struct Film *film, char jadwal[],
-                    int jumlahTiket, int kursi[],
-                    int total, int pembayaran) {
-
-        printf("\n====================================\n");
-        printf("          STRUK PEMESANAN\n");
-        printf("====================================\n");
-
-        // Mengakses data struct menggunakan pointer
-        printf("Film           : %s\n", film->nama);
-        printf("Jadwal         : %s\n", jadwal);
-
-        printf("Jumlah Tiket   : %d\n", jumlahTiket);
-
-        printf("Nomor Kursi    : ");
-
-        for (int i = 0; i < jumlahTiket; i++) {
-            printf("%02d ", kursi[i]);
-        }
-
-        printf("\nTotal Biaya    : Rp%d\n", total);
-        printf("Pembayaran     : Rp%d\n", pembayaran);
-        printf("Kembalian      : Rp%d\n", pembayaran - total);
-
-    printf("====================================\n");
-    printf("       PEMESANAN BERHASIL!\n");
-    printf("====================================\n");
-}
-
-// [TUGAS WILLIAN] Menyimpan riwayat pemesanan ke file riwayat_pemesanan.txt
-void simpanData(struct Film film, char jadwal[],
-                int jumlahTiket, int kursi[], int total) {
-
-    FILE *file;
-
-    // Membuka file dalam mode append
-    file = fopen("riwayat_pemesanan.txt", "a");
-
-    if (file == NULL) {
-
-        printf("Gagal menyimpan data!\n");
-        return;
-    }
-
-    // Menulis data pemesanan ke file
-    fprintf(file, "========== PEMESANAN ==========\n");
-
-    fprintf(file, "Film: %s\n", film.nama);
-    fprintf(file, "Jadwal: %s\n", jadwal);
-    fprintf(file, "Jumlah Tiket: %d\n", jumlahTiket);
-
-    fprintf(file, "Nomor Kursi: ");
-
-    for (int i = 0; i < jumlahTiket; i++) {
-        fprintf(file, "%02d ", kursi[i]);
-    }
-
-    fprintf(file, "\nTotal Pembayaran: Rp%d\n", total);
-
-    fprintf(file, "================================\n\n");
-
-    // Menutup file setelah selesai
-    fclose(file);
-
-    printf("\nRiwayat pemesanan berhasil disimpan!\n");
-}
-
-// PROGRAM UTAMA
-
-int main() {
-
-    // [TUGAS REHAN] Inisialisasi array struct daftar film dan harga tiket
-    struct Film film[3] = {
-        {"Avatar", 50000},
-        {"Avengers", 45000},
-        {"Spiderman", 40000}
-    };
-
-    // [TUGAS WILLIAN] Inisialisasi array jadwal tayang & array status kursi 3D
-    char jadwal[3][20] = {
-        "12:00 WIB",
-        "15:00 WIB",
-        "19:00 WIB"
-    };
-
-    // 0 = Kosong, 1 = Sudah dipesan
-    int kursiTerpesan[3][3][30] = {0};
-
-    // Contoh kursi yang sudah terisi sebelumnya (Avatar, 12:00 WIB)
-    kursiTerpesan[0][0][1] = 1;
-    kursiTerpesan[0][0][4] = 1;
-    kursiTerpesan[0][0][8] = 1;
-    kursiTerpesan[0][0][13] = 1;
-    kursiTerpesan[0][0][19] = 1;
-
-    // [TUGAS PARIJA] Deklarasi variabel dan tipe data utama
-    int pilihanFilm, pilihanJadwal;
-    int jumlahTiket, hargaSatuan;
-    int totalBiaya, pembayaran;
-
-    // [TUGAS WILLIAN] Array penampung nomor kursi pilihan user
-    int kursi[10];
-
-    // [TUGAS PARIJA] Variabel karakter untuk konfirmasi ulang
-    char ulang;
-
-    // [TUGAS ANDIN] Looping do-while untuk mengulang transaksi pemesanan
     do {
+        printf("\nJumlah tiket (1-10) : ");
+        input = scanf("%d", &jumlah_tiket);
+        bersihkan();
 
-        printf("\n====================================\n");
-        printf("      PROGRAM PEMESANAN TIKET\n");
-        printf("                BIOSKOP\n");
-        printf("====================================\n");
-
-        // [TUGAS FEYZA] Pemanggilan function tampilkanFilm
-        tampilkanFilm(film, 3);
-
-        printf("\nPilih film (1-3): ");
-        scanf("%d", &pilihanFilm);
-
-        // [TUGAS PARIJA] Percabangan switch-case untuk pemilihan film
-        switch (pilihanFilm) {
-
-            case 1:
-                printf("Anda memilih Avatar.\n");
-                break;
-
-            case 2:
-                printf("Anda memilih Avengers.\n");
-                break;
-
-            case 3:
-                printf("Anda memilih Spiderman.\n");
-                break;
-
-            default:
-                printf("Pilihan film tidak valid!\n");
-                continue;
+        if (input != 1 || jumlah_tiket < 1 || jumlah_tiket > MAX_TIKET) {
+            printf("%5s Masukkan angka 1 sampai 10 !\n", "[!]");
+            input = 0;
         }
+    } while (input != 1);
 
-        // [TUGAS FEYZA] Pemanggilan function tampilkanJadwal
-        tampilkanJadwal(jadwal, 3);
+    tampil_denah(idx_film, idx_jadwal, film_aktif);
 
-        printf("\nPilih jadwal (1-3): ");
-        scanf("%d", &pilihanJadwal);
+    for (int i = 0; i < jumlah_tiket; i++) {
+        sah = 0;
+        do {
+            printf("Pilih kursi ke-%d    : ", i + 1);
+            input = scanf("%d", &nomor);
+            bersihkan();
 
-        // [TUGAS PARIJA] Percabangan if-else untuk validasi jadwal & jumlah tiket
-        if (pilihanJadwal < 1 || pilihanJadwal > 3) {
-
-            printf("Jadwal tidak valid!\n");
-            continue;
-        }
-
-        printf("\nMasukkan jumlah tiket (1-10): ");
-        scanf("%d", &jumlahTiket);
-
-        if (jumlahTiket < 1 || jumlahTiket > 10) {
-
-            printf("Jumlah tiket tidak valid!\n");
-            continue;
-        }
-
-        // ==================================
-        // PROSES PEMILIHAN KURSI
-        // ==================================
-
-        printf("\n========== PILIH KURSI ==========\n");
-
-        // [TUGAS WILLIAN] Pemanggilan function tampilkanDenah
-        tampilkanDenah(
-            kursiTerpesan,
-            pilihanFilm - 1,
-            pilihanJadwal - 1
-        );
-
-        // [TUGAS ANDIN] Looping for & while untuk memilih serta mengecek kursi
-        for (int i = 0; i < jumlahTiket; i++) {
-
-            int valid = 0;
-
-            while (valid == 0) {
-
-                int nomor;
-                int sama = 0;
-
-                printf("Pilih kursi ke-%d: ", i + 1);
-                scanf("%d", &nomor);
-
-                // [TUGAS PARIJA] Percabangan cek nomor kursi & ketersediaan
-                if (nomor < 1 || nomor > 30) {
-
-                    printf("Nomor kursi tidak tersedia!\n");
-                    continue;
-                }
-
-                if (kursiTerpesan[pilihanFilm - 1]
-                                 [pilihanJadwal - 1][nomor - 1] == 1) {
-
-                    printf("Kursi sudah terisi! Pilih kursi lain.\n");
-                    continue;
-                }
-
-                // [TUGAS ANDIN] Looping cek kursi kembar yang sudah dipilih sendiri
+            if (input != 1 || nomor < 1 || nomor > MAX_KURSI) {
+                printf("%5s Nomor kursi harus 1 - %d !\n", "[!]", MAX_KURSI);
+            } else if (kursi_terpesan[idx_film][idx_jadwal][nomor - 1] == 1) {
+                printf("%5s Kursi [%02d] sudah terisi !\n", "[!]", nomor);
+            } else {
+                kembar = 0;
                 for (int j = 0; j < i; j++) {
-
-                    if (kursi[j] == nomor) {
-                        sama = 1;
-                        break;
+                    if (*(kursi_pilihan + j) == nomor) {
+                        kembar = 1;
                     }
                 }
 
-                if (sama == 1) {
-
-                    printf("Kursi sudah Anda pilih!\n");
-
+                if (kembar == 1) {
+                    printf("%5s Kursi [%02d] sudah dipilih !\n", "[!]", nomor);
                 } else {
-
-                    kursi[i] = nomor;
-                    valid = 1;
-
+                    *(kursi_pilihan + i) = nomor;
+                    sah = 1;
                 }
             }
+        } while (sah == 0);
+    }
+
+    FILE *fp = fopen("riwayat_pemesanan.txt", "a");
+    if (fp != NULL) {
+        fprintf(fp, "[feyza = fitur 2] %s | %d tiket | Kursi: ", film_aktif->nama, jumlah_tiket);
+        for (int i = 0; i < jumlah_tiket; i++) {
+            fprintf(fp, "%02d ", *(kursi_pilihan + i));
+        }
+        fprintf(fp, "\n");
+        fclose(fp);
+    }
+
+    return jumlah_tiket;
+}
+
+//fariza = fitur 3
+int pilih_film_jadwal() {
+    int input;
+    struct Film *ptr_film = daftar_film;
+
+    printf("\n--- Daftar Film ---\n");
+    for (int i = 0; i < MAX_FILM; i++) {
+        printf("%d. %-12s Rp%d\n", i + 1, (ptr_film + i)->nama, (ptr_film + i)->harga);
+    }
+
+    do {
+        printf("\nPilih film (1-3)    : ");
+        input = scanf("%d", &pilihan_film);
+        bersihkan();
+
+        if (input != 1 || pilihan_film < 1 || pilihan_film > MAX_FILM) {
+            printf("%5s Pilih angka 1 sampai 3 !\n", "[!]");
+            input = 0;
+        }
+    } while (input != 1);
+
+    switch (pilihan_film) {
+        case 1:
+            printf("%5s Memilih Avatar\n", "[OK]");
+            break;
+        case 2:
+            printf("%5s Memilih Avengers\n", "[OK]");
+            break;
+        case 3:
+            printf("%5s Memilih Spiderman\n", "[OK]");
+            break;
+        default:
+            break;
+    }
+
+    printf("\n--- Jadwal Tayang ---\n");
+    for (int i = 0; i < MAX_JADWAL; i++) {
+        printf("%d. %s\n", i + 1, jadwal[i]);
+    }
+
+    do {
+        printf("\nPilih jadwal (1-3)  : ");
+        input = scanf("%d", &pilihan_jadwal);
+        bersihkan();
+
+        if (input != 1 || pilihan_jadwal < 1 || pilihan_jadwal > MAX_JADWAL) {
+            printf("%5s Pilih angka 1 sampai 3 !\n", "[!]");
+            input = 0;
+        }
+    } while (input != 1);
+
+    FILE *fp = fopen("riwayat_pemesanan.txt", "a");
+    if (fp != NULL) {
+        fprintf(fp, "[fariza = fitur 3] Film: %s | Jadwal: %s\n",
+                daftar_film[pilihan_film - 1].nama, jadwal[pilihan_jadwal - 1]);
+        fclose(fp);
+    }
+
+    return pilihan_film;
+}
+
+//raihan = fitur 5
+int hitung_dan_bayar(struct Film *film_aktif) {
+    int total = jumlah_tiket * film_aktif->harga;
+    int input, bayar_sementara;
+
+    if (jumlah_tiket >= 4) {
+        int potongan = (total * 10) / 100;
+        total = total - potongan;
+        printf("\n%5s Diskon 10%% (hemat Rp%d)\n", "[OK]", potongan);
+    } else {
+        printf("\n%5s Harga normal\n", "[i]");
+    }
+
+    total_biaya = total;
+    printf("Total bayar         : Rp%d\n", total_biaya);
+
+    do {
+        printf("Uang dibayar        : Rp");
+        input = scanf("%d", &bayar_sementara);
+        bersihkan();
+
+        if (input != 1 || bayar_sementara <= 0) {
+            printf("%5s Masukkan angka lebih dari 0 !\n", "[!]");
+            input = 0;
+        } else if (bayar_sementara < total_biaya) {
+            printf("%5s Uang kurang !\n", "[!]");
+            input = 0;
+        }
+    } while (input != 1);
+
+    uang_bayar = bayar_sementara;
+
+    FILE *fp = fopen("riwayat_pemesanan.txt", "a");
+    if (fp != NULL) {
+        fprintf(fp, "[raihan = fitur 5] Total: Rp%d | Bayar: Rp%d\n", total_biaya, uang_bayar);
+        fclose(fp);
+    }
+
+    return uang_bayar;
+}
+
+//willian = fitur 4
+void struk_dan_simpan(struct Film *film_aktif, int idx_film, int idx_jadwal) {
+    if (uang_bayar < total_biaya) {
+        printf("%5s Pembayaran belum cukup !\n", "[!]");
+        return;
+    }
+
+    int kembalian = uang_bayar - total_biaya;
+
+    for (int i = 0; i < jumlah_tiket; i++) {
+        int no = *(kursi_pilihan + i);
+        kursi_terpesan[idx_film][idx_jadwal][no - 1] = 1;
+    }
+
+    printf("\n========== STRUK PEMESANAN ==========\n");
+    printf("Film         : %s\n", film_aktif->nama);
+    printf("Jadwal       : %s\n", jadwal[idx_jadwal]);
+    printf("Jumlah Tiket : %d\n", jumlah_tiket);
+    printf("Nomor Kursi  : ");
+    for (int i = 0; i < jumlah_tiket; i++) {
+        printf("%02d ", *(kursi_pilihan + i));
+    }
+    printf("\nTotal Biaya  : Rp%d\n", total_biaya);
+    printf("Pembayaran   : Rp%d\n", uang_bayar);
+    printf("Kembalian    : Rp%d\n", kembalian);
+    printf("=====================================\n");
+
+    FILE *fp = fopen("riwayat_pemesanan.txt", "a");
+    if (fp != NULL) {
+        fprintf(fp, "[willian = fitur 4] TRANSAKSI BERHASIL | Film: %s | Jadwal: %s | Total: Rp%d | Bayar: Rp%d | Kembali: Rp%d | Kursi: ",
+                film_aktif->nama, jadwal[idx_jadwal], total_biaya, uang_bayar, kembalian);
+        for (int i = 0; i < jumlah_tiket; i++) {
+            fprintf(fp, "%02d ", *(kursi_pilihan + i));
+        }
+        fprintf(fp, "\n");
+        fclose(fp);
+        printf("%5s Tersimpan ke riwayat_pemesanan.txt\n\n", "[OK]");
+    }
+}
+
+//andin = fitur 1
+int pesan_lagi() {
+    char lagi;
+    int hasil;
+
+    do {
+        printf("Pesan lagi [Y/T]    : ");
+        hasil = scanf(" %c", &lagi);
+        bersihkan();
+
+        if (hasil == EOF) {
+            return 0;
         }
 
-        // ==================================
-        // PROSES PEMBAYARAN
-        // ==================================
-
-        hargaSatuan = film[pilihanFilm - 1].harga;
-
-        // [TUGAS FEYZA] Pemanggilan function hitungTotal
-        totalBiaya = hitungTotal(jumlahTiket, hargaSatuan);
-
-        printf("\nTotal pembayaran: Rp%d\n", totalBiaya);
-
-        // [TUGAS ANDIN & PARIJA] Looping & percabangan validasi uang pembayaran
-        do {
-
-            printf("Masukkan uang pembayaran: Rp");
-            scanf("%d", &pembayaran);
-
-            if (pembayaran < totalBiaya) {
-
-                printf("Uang pembayaran kurang!\n");
-
-            }
-
-        } while (pembayaran < totalBiaya);
-
-        // ==================================
-        // MENYIMPAN STATUS KURSI & STRUK
-        // ==================================
-
-        // [TUGAS WILLIAN] Update status array kursiTerpesan menjadi terisi (1)
-        for (int i = 0; i < jumlahTiket; i++) {
-
-            kursiTerpesan[pilihanFilm - 1]
-                         [pilihanJadwal - 1][kursi[i] - 1] = 1;
+        if (hasil != 1 || (lagi != 'y' && lagi != 'Y' && lagi != 't' && lagi != 'T')) {
+            printf("%5s Masukkan Y atau T saja !\n", "[!]");
+            hasil = 0;
         }
+    } while (hasil != 1);
 
-        // [TUGAS REHAN] Pemanggilan function cetakStruk menggunakan pointer struct
-        cetakStruk(
-            &film[pilihanFilm - 1],
-            jadwal[pilihanJadwal - 1],
-            jumlahTiket,
-            kursi,
-            totalBiaya,
-            pembayaran
-        );
+    if (lagi == 'y' || lagi == 'Y') {
+        return 1;
+    }
+    return 0;
+}
 
-        // [TUGAS WILLIAN] Menampilkan denah kursi terbaru setelah pemesanan
-        printf("\nDENAH KURSI SETELAH PEMESANAN:\n");
+int main() {
+    siapkan_data();
 
-        tampilkanDenah(
-            kursiTerpesan,
-            pilihanFilm - 1,
-            pilihanJadwal - 1
-        );
+    do {
+        pilihan_film = pilih_film_jadwal();
+        jumlah_tiket = pilih_kursi(pilihan_film - 1, pilihan_jadwal - 1, &daftar_film[pilihan_film - 1]);
+        uang_bayar = hitung_dan_bayar(&daftar_film[pilihan_film - 1]);
+        struk_dan_simpan(&daftar_film[pilihan_film - 1], pilihan_film - 1, pilihan_jadwal - 1);
+    } while (pesan_lagi() == 1);
 
-        // [TUGAS WILLIAN] Pemanggilan function simpanData ke file teks
-        simpanData(
-            film[pilihanFilm - 1],
-            jadwal[pilihanJadwal - 1],
-            jumlahTiket,
-            kursi,
-            totalBiaya
-        );
-
-        // [TUGAS ANDIN] Tanya ulang pemesanan untuk kondisi loop do-while
-        printf("\nApakah ingin memesan lagi? (Y/N): ");
-        scanf(" %c", &ulang);
-
-    } while (ulang == 'Y' || ulang == 'y');
-
-    printf("\n====================================\n");
-    printf("Terima kasih telah memesan tiket!\n");
-    printf("Selamat menikmati film Anda.\n");
-    printf("====================================\n");
-
+    printf("\nTerima kasih!\n");
     return 0;
 }

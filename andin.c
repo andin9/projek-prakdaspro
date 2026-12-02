@@ -1,82 +1,57 @@
-// // ==========================================
-// // MATERI: LOOPING & ALUR UTAMA
-// // PENANGGUNG JAWAB: Andin
-// // ==========================================
+//andin = fitur 1
+void bersihkan() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+    }
+}
 
-// // [TUGAS ANDIN] Looping do-while untuk mengulang transaksi pemesanan
-// do {
+//andin = fitur 1
+void siapkan_data() {
+    int *ptr = &kursi_terpesan[0][0][0];
 
-//     // ... (bagian tampilan menu, pilihan film, jadwal, jumlah tiket, dan denah kursi) ...
+    for (int i = 0; i < MAX_FILM * MAX_JADWAL * MAX_KURSI; i++) {
+        *(ptr + i) = 0;
+    }
 
-//     // [TUGAS ANDIN] Looping for & while untuk memilih serta mengecek kursi
-//     for (int i = 0; i < jumlahTiket; i++) {
+    // contoh kursi awal yang sudah terisi
+    kursi_terpesan[0][0][1] = 1;
+    kursi_terpesan[0][0][4] = 1;
 
-//         int valid = 0;
+    FILE *fp = fopen("riwayat_pemesanan.txt", "a");
+    if (fp != NULL) {
+        fprintf(fp, "[andin = fitur 1] Persiapan data bioskop siap.\n");
+        fclose(fp);
+    }
 
-//         while (valid == 0) {
+    if (daftar_film[0].harga > 0) {
+        printf("\n====================================\n");
+        printf("     PROGRAM PEMESANAN TIKET BIOSKOP\n");
+        printf("====================================\n");
+    }
+}
 
-//             int nomor;
-//             int sama = 0;
+//andin = fitur 1
+int pesan_lagi() {
+    char lagi;
+    int hasil;
 
-//             printf("Pilih kursi ke-%d: ", i + 1);
-//             scanf("%d", &nomor);
+    do {
+        printf("Pesan lagi [Y/T]    : ");
+        hasil = scanf(" %c", &lagi);
+        bersihkan();
 
-//             // Cek nomor kursi & ketersediaan
-//             if (nomor < 1 || nomor > 30) {
+        if (hasil == EOF) {
+            return 0;
+        }
 
-//                 printf("Nomor kursi tidak tersedia!\n");
-//                 continue;
-//             }
+        if (hasil != 1 || (lagi != 'y' && lagi != 'Y' && lagi != 't' && lagi != 'T')) {
+            printf("%5s Masukkan Y atau T saja !\n", "[!]");
+            hasil = 0;
+        }
+    } while (hasil != 1);
 
-//             if (kursiTerpesan[pilihanFilm - 1]
-//                              [pilihanJadwal - 1][nomor - 1] == 1) {
-
-//                 printf("Kursi sudah terisi! Pilih kursi lain.\n");
-//                 continue;
-//             }
-
-//             // [TUGAS ANDIN] Looping cek kursi kembar yang sudah dipilih sendiri
-//             for (int j = 0; j < i; j++) {
-
-//                 if (kursi[j] == nomor) {
-//                     sama = 1;
-//                     break;
-//                 }
-//             }
-
-//             if (sama == 1) {
-
-//                 printf("Kursi sudah Anda pilih!\n");
-
-//             } else {
-
-//                 kursi[i] = nomor;
-//                 valid = 1;
-
-//             }
-//         }
-//     }
-
-//     // ... (bagian hitung total biaya) ...
-
-//     // [TUGAS ANDIN & PARIJA] Looping & percabangan validasi uang pembayaran
-//     do {
-
-//         printf("Masukkan uang pembayaran: Rp");
-//         scanf("%d", &pembayaran);
-
-//         if (pembayaran < totalBiaya) {
-
-//             printf("Uang pembayaran kurang!\n");
-
-//         }
-
-//     } while (pembayaran < totalBiaya);
-
-//     // ... (bagian update kursiTerpesan, cetakStruk, tampilkanDenah, simpanData) ...
-
-//     // [TUGAS ANDIN] Tanya ulang pemesanan untuk kondisi loop do-while
-//     printf("\nApakah ingin memesan lagi? (Y/N): ");
-//     scanf(" %c", &ulang);
-
-// } while (ulang == 'Y' || ulang == 'y');
+    if (lagi == 'y' || lagi == 'Y') {
+        return 1;
+    }
+    return 0;
+}

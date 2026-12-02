@@ -64,7 +64,7 @@ char jadwal[3][20] = {
 
 int kursiTerpesan[3][3][30] = {0};
 
-// Contoh kursi yang sudah terisi sebelumnya agit config --global user.name "Nama Kamu"
+// Contoh kursi yang sudah terisi sebelummnyaa agit config --global user.name "Nama Kamu"
 kursiTerpesan[0][0][1] = 1;
 kursiTerpesan[0][0][4] = 1;
 kursiTerpesan[0][0][8] = 1;

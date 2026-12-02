@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// [TUGAS REHAN] Mendefinisikann struct Film untuk menyimpan nama dan harga tiket
+// [TUGAS REHAN] Mendefinisikan struct Film untuk menyimpan nama dan harga tiket
 struct Film {
     char nama[30];
     int harga;

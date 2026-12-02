@@ -1,3 +1,4 @@
+// [TUGAS REHAN] Mendefinisikan struct Film untuk menyimpan nama dan harga tiket
 struct Film {
     char nama[30];
     int harga;

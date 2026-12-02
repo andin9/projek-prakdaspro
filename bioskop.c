@@ -142,61 +142,77 @@ int pilih_kursi(int idx_film, int idx_jadwal, struct Film *film_aktif) {
     return jumlah_tiket;
 }
 
-//fariza = fitur 3
+// Fariza = Fitur 3
 int pilih_film_jadwal() {
     int input;
-    struct Film *ptr_film = daftar_film;
 
     printf("\n--- Daftar Film ---\n");
+
     for (int i = 0; i < MAX_FILM; i++) {
-        printf("%d. %-12s Rp%d\n", i + 1, (ptr_film + i)->nama, (ptr_film + i)->harga);
+        printf("%d. %s | Rp%d\n",
+               i + 1,
+               daftar_film[i].nama,
+               daftar_film[i].harga);
     }
 
+    // Memilih film
     do {
-        printf("\nPilih film (1-3)    : ");
+        printf("\nPilih film (1-3): ");
         input = scanf("%d", &pilihan_film);
         bersihkan();
 
         if (input != 1 || pilihan_film < 1 || pilihan_film > MAX_FILM) {
-            printf("%5s Pilih angka 1 sampai 3 !\n", "[!]");
+            printf("Pilihan salah! Masukkan angka 1-3.\n");
             input = 0;
         }
     } while (input != 1);
 
+    // Menampilkan film yang dipilih
     switch (pilihan_film) {
         case 1:
-            printf("%5s Memilih Avatar\n", "[OK]");
+            printf("\nFilm dipilih: Avatar\n");
             break;
+
         case 2:
-            printf("%5s Memilih Avengers\n", "[OK]");
+            printf("\nFilm dipilih: Avengers\n");
             break;
+
         case 3:
-            printf("%5s Memilih Spiderman\n", "[OK]");
+            printf("\nFilm dipilih: Spiderman\n");
             break;
+
         default:
+            printf("\nKode film tidak tersedia!\n");
             break;
     }
 
+    // Menampilkan jadwal
     printf("\n--- Jadwal Tayang ---\n");
+
     for (int i = 0; i < MAX_JADWAL; i++) {
         printf("%d. %s\n", i + 1, jadwal[i]);
     }
 
+    // Memilih jadwal
     do {
-        printf("\nPilih jadwal (1-3)  : ");
+        printf("\nPilih jadwal (1-3): ");
         input = scanf("%d", &pilihan_jadwal);
         bersihkan();
 
         if (input != 1 || pilihan_jadwal < 1 || pilihan_jadwal > MAX_JADWAL) {
-            printf("%5s Pilih angka 1 sampai 3 !\n", "[!]");
+            printf("Pilihan salah! Masukkan angka 1-3.\n");
             input = 0;
         }
     } while (input != 1);
 
+    // Menyimpan riwayat pemesanan
     FILE *fp = fopen("riwayat_pemesanan.txt", "a");
+
     if (fp != NULL) {
-        fprintf(fp, "[fariza = fitur 3] Film: %s | Jadwal: %s\n",
-                daftar_film[pilihan_film - 1].nama, jadwal[pilihan_jadwal - 1]);
+        fprintf(fp, "Film: %s | Jadwal: %s\n",
+                daftar_film[pilihan_film - 1].nama,
+                jadwal[pilihan_jadwal - 1]);
+
         fclose(fp);
     }
 

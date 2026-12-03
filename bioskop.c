@@ -146,13 +146,9 @@ int pilih_kursi(int idx_film, int idx_jadwal, struct Film *film_aktif) {
 int pilih_film_jadwal() {
     int input;
 
-    printf("\n--- Daftar Film ---\n");
-
+    printf("\n         --- Daftar Film ---\n");
     for (int i = 0; i < MAX_FILM; i++) {
-        printf("%d. %s | Rp%d\n",
-               i + 1,
-               daftar_film[i].nama,
-               daftar_film[i].harga);
+    printf("%d. %-20s | Rp%d\n", i + 1, daftar_film[i].nama, daftar_film[i].harga);
     }
 
     // Memilih film

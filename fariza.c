@@ -2,7 +2,7 @@
 int pilih_film_jadwal() {
     int input;
 
-    printf("\n--- Daftar Film ---\n");
+    printf("\n---- Daftar Film ----\n");
 
     for (int i = 0; i < MAX_FILM; i++) {
         printf("%d. %s | Rp%d\n",
